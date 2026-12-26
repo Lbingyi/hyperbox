@@ -151,7 +151,8 @@ T.Pane {
             delegate: Entry {
                 required property var modelData
                 icon.name: modelData.icon
-                text: modelData.label
+                // The mailbox name comes from the store in English; translate it here.
+                text: qsTr(modelData.label)
                 count: modelData.key === "inbox" ? root.inboxCount(group.accountData) : 0
                 countUnread: root.countUnread
                 current: root.isSelected(group.accountData.id, modelData.key, "")
