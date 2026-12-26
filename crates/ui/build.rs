@@ -27,6 +27,7 @@ fn main() {
             let name = format!("lib{lib}.a");
             let link = archives.join(&name);
             if !link.exists() {
+                #[cfg(unix)]
                 std::os::unix::fs::symlink(icu.join("lib").join(&name), &link)
                     .expect("link the ICU archive");
             }

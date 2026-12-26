@@ -123,7 +123,8 @@ fn build_litehtml() {
         .opt_level(2)
         .compile("gumbo");
     let cpp_files = sorted(&root.join("src"), "cpp");
-    cc::Build::new()
+    let mut litehtml = cc::Build::new();
+    litehtml
         .cpp(true)
         .files(&cpp_files)
         .include(root.join("include"))
@@ -133,8 +134,13 @@ fn build_litehtml() {
         .std("c++17")
         .warnings(false)
         .flag_if_supported("-pipe")
-        .opt_level(2)
-        .compile("litehtml");
+        .opt_level(2);
+    // MSVC reads `and`, `not` and `or` as keywords only with <iso646.h> (clang takes them as built-in
+    // alternative tokens); litehtml uses them in its CSS condition parser.
+    if std::env::var("CARGO_CFG_TARGET_ENV").as_deref() == Ok("msvc") {
+        litehtml.flag("/FIiso646.h");
+    }
+    litehtml.compile("litehtml");
 }
 
 /// The files with `extension` directly in `dir`, sorted, so the build is the same on every machine.

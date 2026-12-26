@@ -1,0 +1,9 @@
+<RCC>
+  <!-- The fork's own resource file. It has its own name so rcc gives it its own initializer:
+       cxx-qt-build names its generated resource files resources_0.qrc in every crate, and two
+       crates of one binary would then share one Q_INIT_RESOURCE symbol and only one of the two
+       resource sets would register. -->
+  <qresource prefix="/qt/qml/Hyperbox">
+    <file alias="i18n/zh-Hans.json">zh-Hans.json</file>
+  </qresource>
+</RCC>

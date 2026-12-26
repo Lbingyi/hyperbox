@@ -1,8 +1,7 @@
 use std::path::PathBuf;
 use std::process::Command;
 
-use cxx_qt_build::{CxxQtBuilder, QResource, QResources, QmlFile, QmlModule};
-use qt_build_utils::QResourceFile;
+use cxx_qt_build::{CxxQtBuilder, QmlFile, QmlModule};
 
 fn main() {
     let app_dir =
@@ -296,16 +295,11 @@ fn main() {
                     cc.include(private);
                 }
             })
-            .qrc_resources(
-                // The fork's Chinese UI (tools/i18n/extract.mjs writes it). Served to Qt under this
-                // module's resource prefix, where language.cpp reads it before QML loads.
-                QResources::new().resource(
-                    QResource::new().file(
-                        QResourceFile::new(app_dir.join("../../i18n/zh-Hans.json"))
-                            .alias("i18n/zh-Hans.json"),
-                    ),
-                ),
-            )
+            // The fork's Chinese UI catalog (tools/i18n/extract.mjs writes it). Its own .qrc file
+            // carries a name of its own, so rcc gives this crate's resource set its own initializer
+            // (resources_0.qrc would collide with hyperbox-ui's). Served under this module's
+            // resource prefix, where language.cpp reads it before QML loads.
+            .qrc(app_dir.join("../../i18n/hyperbox_zh.qrc"))
             .build();
     }
 }
