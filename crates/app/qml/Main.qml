@@ -173,6 +173,10 @@ Window {
         property string font: ""
         // smaller | default | larger: the scale of every text size.
         property string textSize: "default"
+        // system (the desktop's language) | en | zh-Hans: the language the interface speaks.
+        property string language: "system"
+        // The translator is installed before QML loads (main.rs); a change here reaches it at once.
+        onLanguageChanged: if (Language.ready) Language.setLanguage(appearanceSettings.language)
         onModeChanged: window.applyTheme()
         onThemeChanged: window.applyTheme()
         onThemeLightChanged: window.applyTheme()

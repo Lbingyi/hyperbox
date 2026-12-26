@@ -31,6 +31,7 @@ pub mod install;
 pub mod instance;
 mod invitation_card;
 pub mod keyring;
+pub mod language;
 pub mod mail_service;
 pub mod mail_theme;
 pub mod mailbox;

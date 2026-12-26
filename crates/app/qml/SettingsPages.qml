@@ -140,6 +140,7 @@ Item {
     readonly property alias styleControl: styleControl
     readonly property alias layoutControl: layoutControl
     readonly property alias densityControl: densityControl
+    readonly property alias languageControl: languageControl
     readonly property alias accountStyleControl: accountStyleControl
     readonly property alias motionControl: motionControl
     readonly property alias windowControl: windowControl
@@ -980,6 +981,24 @@ Item {
                         ]
                         value: root.appearance.textSize
                         onActivated: v => root.appearance.textSize = v
+                    }
+                }
+                SettingRow {
+                    title: qsTr("Language")
+                    description: languageControl.value === "system" ? qsTr("System follows your desktop.") : qsTr("Applies to the whole app at once.")
+                    visible: Language.ready
+                    Segmented {
+                        id: languageControl
+                        objectName: "languageChoice"
+                        Layout.preferredWidth: Theme.px(240)
+                        label: qsTr("Language")
+                        options: [
+                            { value: "system", label: qsTr("System") },
+                            { value: "zh-Hans", label: qsTr("Simplified Chinese") },
+                            { value: "en", label: qsTr("English") }
+                        ]
+                        value: root.appearance.language
+                        onActivated: v => root.appearance.language = v
                     }
                 }
             }

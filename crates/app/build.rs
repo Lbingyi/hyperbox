@@ -1,7 +1,8 @@
 use std::path::PathBuf;
 use std::process::Command;
 
-use cxx_qt_build::{CxxQtBuilder, QmlFile, QmlModule};
+use cxx_qt_build::{CxxQtBuilder, QResource, QResources, QmlFile, QmlModule};
+use qt_build_utils::QResourceFile;
 
 fn main() {
     let app_dir =
@@ -247,6 +248,7 @@ fn main() {
                 "src/mailboxes.rs",
                 "src/migrate.rs",
                 "src/hyperbox_file.rs",
+                "src/language.rs",
                 "src/system_setup.rs",
                 "src/page_heights.rs",
                 "src/platform_qml.rs",
@@ -272,6 +274,7 @@ fn main() {
             .cpp_file("cpp/qml_dev.cpp")
             .cpp_file("cpp/clipboard_file.cpp")
             .cpp_file("cpp/attachment_cache.cpp")
+            .cpp_file("cpp/language.cpp")
             .cc_builder(|cc| {
                 // Avoid a temporary assembly file for each generated QML source.
                 cc.flag_if_supported("-pipe");
@@ -293,6 +296,16 @@ fn main() {
                     cc.include(private);
                 }
             })
+            .qrc_resources(
+                // The fork's Chinese UI (tools/i18n/extract.mjs writes it). Served to Qt under this
+                // module's resource prefix, where language.cpp reads it before QML loads.
+                QResources::new().resource(
+                    QResource::new().file(
+                        QResourceFile::new(app_dir.join("../../i18n/zh-Hans.json"))
+                            .alias("i18n/zh-Hans.json"),
+                    ),
+                ),
+            )
             .build();
     }
 }

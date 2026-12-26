@@ -20,6 +20,7 @@
   <a href="#how-hyperbox-compares">Compare</a> ·
   <a href="#documentation">Docs</a> ·
   <a href="#support-hyperbox">Donate</a> ·
+  <a href="docs/zh/README.md"><b>简体中文</b></a> ·
   <a href="https://discord.gg/SWndJDP7tn">Discord</a>
 </p>
 

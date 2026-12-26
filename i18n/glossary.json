@@ -1,0 +1,4 @@
+{
+  "_note": "Terms the drafts must keep. The driver pastes this into every batch request, so a product name never arrives translated.",
+  "keep_in_english": ["Hyperbox", "Inbox Zero", "IMAP", "JMAP", "SMTP", "CalDAV", "CardDAV", "OAuth", "API", "QR", "HTML", "Markdown", "PDF", "UTC", "AI", "Copilot", "Claude", "GPT", "Gemini", "WiFi", "AppImage", "Linux", "macOS", "Windows", "YubiKey", "GPG", "PGP", "DKIM", "SPF", "DMARC", "Outlook", "Google", "Microsoft", "Fastmail", "Proton", "Gmail", "Yahoo"]
+}

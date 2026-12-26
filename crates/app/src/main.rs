@@ -116,12 +116,14 @@ fn main() {
     if let Some(app) = app.as_mut() {
         hyperbox::set_identity(app);
     }
+    hyperbox::language::install();
     let mut engine = QQmlApplicationEngine::new();
     if let Some(mut engine) = engine.as_mut() {
         if hyperbox::qml_dev::from_source() {
             hyperbox::qml_dev::load_qml_from_source(engine.as_mut());
         }
         hyperbox::platform_qml::qobject::hyperbox_app_exit_on_failed_load(engine.as_mut());
+        hyperbox::language::watch(engine.as_mut());
         engine.as_mut().load(&QUrl::from(MAIN_QML));
         #[cfg(unix)]
         hyperbox::graphics::watch(engine.as_mut());
